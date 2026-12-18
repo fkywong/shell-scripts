@@ -14,7 +14,7 @@ macOS only: it uses AppKit and the system emoji font, so nothing needs installin
 
 Usage
 ===
-`compose-icon.swift BASE_IMAGE OUT_PNG [--right OVERLAY] [--left OVERLAY] [--size N] [--shift N] [--inset N] [--drop N] [--ring F] [--margin N]`
+`compose-icon.swift BASE_IMAGE OUT_PNG [--right OVERLAY] [--left OVERLAY] [--size N] [--shift N] [--inset N] [--left-nudge N] [--drop N] [--ring F] [--margin N]`
 
 BASE\_IMAGE
 
@@ -43,6 +43,10 @@ OUT\_PNG
 --inset (default 0)
 
 * Moves both overlays toward the middle, in pixels
+
+--left-nudge (default 0)
+
+* Moves only the left overlay toward the middle, in pixels, to balance a base that is not symmetric
 
 --drop (default 0)
 

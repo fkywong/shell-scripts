@@ -6,7 +6,7 @@ import AppKit
 
 let usage = """
 usage: compose-icon.swift BASE_IMAGE OUT_PNG [--right 🔐|EMOJI|IMAGE|none] [--left EMOJI|IMAGE]
-         [--size 136] [--shift 32] [--inset 0] [--drop 0] [--ring FRACTION] [--margin 8]
+         [--size 136] [--shift 32] [--inset 0] [--left-nudge 0] [--drop 0] [--ring FRACTION] [--margin 8]
 """
 var positional: [String] = [], opts: [String: String] = [:]
 var argv = CommandLine.arguments.dropFirst().makeIterator()
@@ -18,14 +18,14 @@ while let a = argv.next() {
     positional.append(a)
   }
 }
-let known: Set = ["right", "left", "size", "shift", "inset", "drop", "ring", "margin"]
+let known: Set = ["right", "left", "size", "shift", "inset", "left-nudge", "drop", "ring", "margin"]
 guard positional.count == 2, Set(opts.keys).isSubset(of: known) else { print(usage); exit(1) }
 func num(_ key: String, _ d: Double) -> CGFloat {
   guard let s = opts[key] else { return CGFloat(d) }
   guard let v = Double(s) else { print("--\(key): not a number: \(s)"); exit(1) }
   return CGFloat(v)
 }
-let size = num("size", 136), shift = num("shift", 32), inset = num("inset", 0), drop = num("drop", 0)
+let size = num("size", 136), shift = num("shift", 32), inset = num("inset", 0), leftNudge = num("left-nudge", 0), drop = num("drop", 0)
 let ring: Double? = opts["ring"] == nil ? nil : Double(num("ring", 0))
 let margin = Int(num("margin", 8))
 let base = NSImage(contentsOf: URL(fileURLWithPath: positional[0]))!
@@ -87,7 +87,7 @@ let anchor: NSPoint = {
   }
 }()
 let rightCenter = NSPoint(x: anchor.x - inset, y: anchor.y - drop)
-let leftCenter = NSPoint(x: 2 * baseRect.midX - anchor.x + inset, y: anchor.y - drop)
+let leftCenter = NSPoint(x: 2 * baseRect.midX - anchor.x + inset + leftNudge, y: anchor.y - drop)
 
 // An image as a size-px square, optionally cropped to a circle around its content with a white
 // ring of `ring` times the content radius. Content is whatever differs from the top-left pixel.
